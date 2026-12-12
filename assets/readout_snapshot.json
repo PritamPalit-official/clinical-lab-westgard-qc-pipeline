@@ -1,0 +1,241 @@
+{
+  "pipeline_version": "1.0.0",
+  "seed": 42,
+  "data_source": "deterministic_synthetic_seed_42",
+  "configuration": {
+    "analytes": [
+      "Glucose_mg_dL",
+      "HbA1c_Pct",
+      "Creatinine_mg_dL",
+      "ALT_U_L"
+    ],
+    "control_levels_per_analyte": 2,
+    "sequential_daily_runs": 180,
+    "reagent_lot_count": 4,
+    "reagent_lot_transitions": 3,
+    "lot_transition_runs": [
+      46,
+      91,
+      136
+    ],
+    "lot_schedule": [
+      {
+        "start_run": 1,
+        "end_run": 45,
+        "lot_id": "LOT-2601A"
+      },
+      {
+        "start_run": 46,
+        "end_run": 90,
+        "lot_id": "LOT-2602B"
+      },
+      {
+        "start_run": 91,
+        "end_run": 135,
+        "lot_id": "LOT-2603C"
+      },
+      {
+        "start_run": 136,
+        "end_run": 180,
+        "lot_id": "LOT-2604D"
+      }
+    ]
+  },
+  "contracts_and_quarantine": {
+    "raw_qc_records": 1452,
+    "validated_qc_records": 1440,
+    "quarantined_qc_records": 12,
+    "raw_patient_records": 25016,
+    "validated_patient_records": 25000,
+    "quarantined_patient_records": 16,
+    "sample_qc_quarantine_reasons": [
+      "Value error, Unit mismatch for Glucose_mg_dL: expected 'mg/dL', got 'mmol/L'",
+      "lot_id: Value error, Malformed lot_id 'BAD_LOT_00'; expected pattern ^LOT-[A-Z0-9]{4,12}$",
+      "target_sd: Value error, target_sd must be a finite positive number, got -0.03",
+      "Value error, Unit mismatch for ALT_U_L: expected 'U/L', got 'IU/mL'",
+      "lot_id: Value error, Malformed lot_id 'UNKNOWN'; expected pattern ^LOT-[A-Z0-9]{4,12}$"
+    ]
+  },
+  "westgard_summary": {
+    "total_qc_records": 1440,
+    "in_control_records": 1212,
+    "warning_only_records": 3,
+    "rejected_records": 225,
+    "rejection_rate_pct": 15.62,
+    "random_imprecision_records": 13,
+    "systematic_drift_records": 213,
+    "mixed_rejection_records": 1,
+    "rule_trigger_counts": {
+      "1_2s": 53,
+      "1_3s": 3,
+      "2_2s": 28,
+      "R_4s": 12,
+      "4_1s": 172,
+      "10_x": 175
+    },
+    "per_analyte": {
+      "ALT_U_L": {
+        "total_runs": 360,
+        "rejected_runs": 48,
+        "warning_only_runs": 0,
+        "random_imprecision_runs": 4,
+        "systematic_drift_runs": 44,
+        "rules": {
+          "1_2s": 6,
+          "1_3s": 1,
+          "2_2s": 1,
+          "R_4s": 4,
+          "4_1s": 39,
+          "10_x": 33
+        },
+        "mean_abs_z": 0.6107,
+        "max_abs_z": 3.6786
+      },
+      "Creatinine_mg_dL": {
+        "total_runs": 360,
+        "rejected_runs": 46,
+        "warning_only_runs": 2,
+        "random_imprecision_runs": 2,
+        "systematic_drift_runs": 44,
+        "rules": {
+          "1_2s": 16,
+          "1_3s": 0,
+          "2_2s": 10,
+          "R_4s": 2,
+          "4_1s": 28,
+          "10_x": 40
+        },
+        "mean_abs_z": 0.6273,
+        "max_abs_z": 2.9767
+      },
+      "Glucose_mg_dL": {
+        "total_runs": 360,
+        "rejected_runs": 75,
+        "warning_only_runs": 1,
+        "random_imprecision_runs": 3,
+        "systematic_drift_runs": 73,
+        "rules": {
+          "1_2s": 24,
+          "1_3s": 1,
+          "2_2s": 15,
+          "R_4s": 2,
+          "4_1s": 55,
+          "10_x": 62
+        },
+        "mean_abs_z": 0.7481,
+        "max_abs_z": 3.2575
+      },
+      "HbA1c_Pct": {
+        "total_runs": 360,
+        "rejected_runs": 56,
+        "warning_only_runs": 0,
+        "random_imprecision_runs": 4,
+        "systematic_drift_runs": 52,
+        "rules": {
+          "1_2s": 7,
+          "1_3s": 1,
+          "2_2s": 2,
+          "R_4s": 4,
+          "4_1s": 50,
+          "10_x": 40
+        },
+        "mean_abs_z": 0.6635,
+        "max_abs_z": 3.2952
+      }
+    },
+    "per_lot": {
+      "LOT-2601A": {
+        "total_runs": 360,
+        "rejected_runs": 5,
+        "random_imprecision_runs": 5,
+        "systematic_drift_runs": 1,
+        "mean_z": 0.0075
+      },
+      "LOT-2602B": {
+        "total_runs": 360,
+        "rejected_runs": 64,
+        "random_imprecision_runs": 2,
+        "systematic_drift_runs": 62,
+        "mean_z": 0.3352
+      },
+      "LOT-2603C": {
+        "total_runs": 360,
+        "rejected_runs": 98,
+        "random_imprecision_runs": 2,
+        "systematic_drift_runs": 96,
+        "mean_z": -0.472
+      },
+      "LOT-2604D": {
+        "total_runs": 360,
+        "rejected_runs": 58,
+        "random_imprecision_runs": 4,
+        "systematic_drift_runs": 54,
+        "mean_z": 0.1692
+      }
+    }
+  },
+  "patient_ewma_bulls_summary": {
+    "total_patient_records": 25000,
+    "total_truncated_kept": 24230,
+    "total_clinical_outliers_excluded": 770,
+    "total_ewma_alert_run_analyte_pairs": 151,
+    "total_bulls_alert_run_analyte_pairs": 141,
+    "total_combined_bias_alert_run_analyte_pairs": 166,
+    "ewma_lambda": 0.25,
+    "ewma_z_threshold": 3.0,
+    "bulls_pct_threshold": 4.0,
+    "per_analyte": {
+      "Glucose_mg_dL": {
+        "total_records": 6250,
+        "truncated_kept": 6092,
+        "clinical_outliers_excluded": 158,
+        "ewma_alert_runs": 57,
+        "bulls_alert_runs": 45,
+        "combined_bias_alert_runs": 57,
+        "first_alert_run_seq": 33,
+        "max_abs_ewma_z": 23.865,
+        "max_abs_bulls_pct_dev": 23.142
+      },
+      "HbA1c_Pct": {
+        "total_records": 6250,
+        "truncated_kept": 6065,
+        "clinical_outliers_excluded": 185,
+        "ewma_alert_runs": 34,
+        "bulls_alert_runs": 30,
+        "combined_bias_alert_runs": 34,
+        "first_alert_run_seq": 90,
+        "max_abs_ewma_z": 21.089,
+        "max_abs_bulls_pct_dev": 12.054
+      },
+      "Creatinine_mg_dL": {
+        "total_records": 6250,
+        "truncated_kept": 6093,
+        "clinical_outliers_excluded": 157,
+        "ewma_alert_runs": 30,
+        "bulls_alert_runs": 25,
+        "combined_bias_alert_runs": 31,
+        "first_alert_run_seq": 13,
+        "max_abs_ewma_z": 22.456,
+        "max_abs_bulls_pct_dev": 25.426
+      },
+      "ALT_U_L": {
+        "total_records": 6250,
+        "truncated_kept": 5980,
+        "clinical_outliers_excluded": 270,
+        "ewma_alert_runs": 30,
+        "bulls_alert_runs": 41,
+        "combined_bias_alert_runs": 44,
+        "first_alert_run_seq": 40,
+        "max_abs_ewma_z": 15.76,
+        "max_abs_bulls_pct_dev": 34.785
+      }
+    }
+  },
+  "artifacts": {
+    "charts": [
+      "levey_jennings_panel.png",
+      "westgard_error_breakdown.png",
+      "patient_ewma_bulls_drift.png"
+    ]
+  }
+}
