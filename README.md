@@ -1,5 +1,7 @@
 # Clinical Lab & Diagnostic Analyzer Drift + Westgard Multi-Rule QC Pipeline
 
+**Live Streamlit App:** [https://pritampalit-official-clinical-lab-westgard-qc-pipeli-app-lxbzlr.streamlit.app/](https://pritampalit-official-clinical-lab-westgard-qc-pipeli-app-lxbzlr.streamlit.app/)
+
 An end-to-end clinical laboratory Internal Quality Control (IQC) and patient moving-average analytical drift detection pipeline (`labkit/`), featuring **strict Pydantic v2 instrument-feed contracts**, a **vectorized Westgard Multi-Rule Engine**, **Bull's Algorithm & Truncated Patient EWMA cross-checks**, publication-grade **Levey-Jennings control charts**, and an interactive **Streamlit QC Console**.
 
 ---
